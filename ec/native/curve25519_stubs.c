@@ -3,7 +3,7 @@
 /* Microsoft compiler does not support 128-bit integers. Drop down to
  * 32-bit for MSVC.
  */
-#if defined(ARCH_64BIT) && !defined(_MSC_VER)
+#if defined(ARCH_64BIT) && (!defined(_MSC_VER) || defined(__clang__))
 #include "curve25519_64.h"
 #define WORD uint64_t
 #define LIMBS 5
