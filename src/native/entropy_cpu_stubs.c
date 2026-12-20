@@ -42,7 +42,7 @@
    output.
 */
 
-#if defined (_MSC_VER)
+#if defined (_MSC_VER) && !defined (_M_ARM64)
 #include <immintrin.h>
 #include <memory.h>
 
@@ -179,7 +179,7 @@ static inline unsigned long get_count(void) {
 #endif
 
 CAMLprim value mc_cycle_counter (value __unused(unit)) {
-#if defined (__i386__) || defined (__x86_64__) || defined (_MSC_VER)
+#if defined (__i386__) || defined (__x86_64__) || (defined (_MSC_VER) && !defined (_M_ARM64))
   return Val_long (__rdtsc ());
 #elif defined (__arm__) || defined (__aarch64__)
   return Val_long (read_virtual_count ());
